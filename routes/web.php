@@ -47,6 +47,7 @@ Route::middleware('isAdmin')->prefix('/admin')->name('admin.')->group(function (
         Route::patch('/restore/{id}', [UserController::class, 'restore'])->name('restore');
         Route::delete('/delete-permanent/{id}', [UserController::class, 'deletePermanent'])->name('delete_permanent');
         Route::get('/export', [UserController::class, 'exportExcel'])->name('export');
+        Route::get('/datatables', [UserController::class, 'datatables'])->name('datatables');
     });
 
     // MEMBERSHIP

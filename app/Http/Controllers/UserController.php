@@ -10,6 +10,7 @@ use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\TrainerExport;
 use App\Models\ClassModel;
 use App\Models\Schedule;
+use Yajra\DataTables\Facades\DataTables;
 
 class UserController extends Controller
 {
@@ -80,6 +81,30 @@ class UserController extends Controller
     {
         $trainers = User::where('role', 'trainer')->get();
         return view('admin.trainer.index', compact('trainers'));
+    }
+
+    public function datatables()
+    {
+        $trainers = User::whereIn('role', ['trainer']);
+        return DataTables::of($trainers)
+        ->addIndexColumn()
+        ->addColumn('role', function($trainer) {
+            if ($trainer['role'] == 'trainer') {
+                return '<span class="badge badge-primary">Trainer</span>';
+            }
+        })
+        ->addColumn('btnActions', function($trainer) {
+            $btnEdit = '<a href="'. route('admin.trainers.edit', $trainer['id']) .'" class="btn btn-sm btn-info">Edit</a>';
+            $btnDelete = '<form action="'. route('admin.trainers.delete', $trainer['id']) .'" method="POST">'.
+                            csrf_field() .
+                            method_field('DELETE') .'
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>';
+
+            return '<div class="d-flex">' . $btnEdit . $btnDelete . '</div>';
+        })
+        ->rawColumns(['role', 'btnActions'])
+        ->make(true);
     }
 
     /**

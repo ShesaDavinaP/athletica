@@ -33,7 +33,7 @@
 
             <div class="table-responsive">
                 <table class="table table-bordered table-dark table-hover align-middle text-center mb-5"
-                    style="border-color: #444;">
+                    style="border-color: #444;" id="tableTrainer">
                     <thead class="table-secondary text-dark">
                         <tr>
                             <th></th>
@@ -43,35 +43,52 @@
                             <th>Action</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        @foreach ($trainers as $key => $item)
-                            <tr>
-                                <td>{{ $key + 1 }}</td>
-                                <td>{{ $item['name'] }}</td>
-                                <td>{{ $item['email'] }}</td>
-                                <td>
-                                    @if ($item['role'] == 'admin')
-                                        <span class="badge bg-primary">{{ $item['role'] }}</span>
-                                    @else
-                                        <span class="badge bg-info text-dark">{{ $item['role'] }}</span>
-                                    @endif
-                                </td>
-                                <td>
-                                    <div class="d-flex justify-content-center gap-2">
-                                        <a href="{{ route('admin.trainers.edit', $item['id']) }}"
-                                            class="btn btn-sm btn-info">Edit</a>
-                                        <form action="{{ route('admin.trainers.delete', $item['id']) }}" method="POST">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
-                                        </form>
-                                    </div>
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
                 </table>
             </div>
         </div>
     </div>
 @endsection
+
+@push('script')
+    <script>
+        $(function() {
+            $("#tableTrainer").DataTable({
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('admin.trainers.datatables') }}",
+                columns: [{
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'name',
+                        name: 'name',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'email',
+                        name: 'email',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'role',
+                        name: 'role',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'btnActions',
+                        name: 'btnActions',
+                        orderable: false,
+                        searchable: false
+                    },
+
+                ]
+            })
+        })
+    </script>
+@endpush
