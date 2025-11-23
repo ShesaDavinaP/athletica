@@ -32,11 +32,11 @@
             </div>
 
             <div class="table-responsive">
-                <table class="table table-bordered table-dark table-hover align-middle text-center mb-5"
+                <table class="table table-bordered table-dark table-hover table-striped align-middle text-center mb-5"
                     style="border-color: #444;" id="tableTrainer">
-                    <thead class="table-secondary text-dark">
+                    <thead class="table-secondary text-dark fw-bold">
                         <tr>
-                            <th></th>
+                            <th>#</th>  <!-- Ubah dari kosong ke # untuk lebih jelas -->
                             <th>Name</th>
                             <th>Email</th>
                             <th>Role</th>
@@ -86,9 +86,23 @@
                         orderable: false,
                         searchable: false
                     },
-
-                ]
-            })
-        })
+                ],
+                // Tambahkan opsi untuk styling pagination dan kontrol
+                dom: '<"d-flex justify-content-between align-items-center mb-3"l<"d-flex gap-2"f>>rt<"d-flex justify-content-between align-items-center mt-3"ip>',  // Layout: length, search, table, info, pagination
+                language: {
+                    search: "Cari:",
+                    lengthMenu: "Tampilkan _MENU_ data per halaman",
+                    info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
+                    paginate: {
+                        first: "Pertama",
+                        last: "Terakhir",
+                        next: "Selanjutnya",
+                        previous: "Sebelumnya"
+                    }
+                },
+                pageLength: 10,  // Default 10 baris per halaman
+                responsive: true  // Pastikan responsif
+            });
+        });
     </script>
 @endpush

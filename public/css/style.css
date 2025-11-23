@@ -4,7 +4,7 @@ body {
   line-height: 1.4;
   font-family: "Source Sans Pro", sans-serif;
   -webkit-font-smoothing: antialiased;
-  background-color: #1e1e1e;
+  background-color: #393E46;
 }
 
 p {
@@ -395,6 +395,7 @@ a:focus, a:hover {
 ==================================================================*/
 .navigation {
   transition: 0.3s all;
+  background-color: #1B262C;
 }
 .navigation .logo-default {
   display: none;
@@ -542,6 +543,52 @@ a:focus, a:hover {
 .navbar-brand h1 {
   margin: 0;
 }
+
+/* Styling untuk DataTables */
+   #tableTrainer {
+       border-radius: 8px;  /* Sudut melengkung untuk tampilan modern */
+       overflow: hidden;    /* Hindari overflow pada border */
+   }
+
+   #tableTrainer thead th {
+       background-color: #495057;  /* Warna header yang lebih gelap */
+       color: #fff;               /* Teks putih untuk kontras */
+       font-weight: 600;
+       border-bottom: 2px solid #6c757d;  /* Border bawah tebal */
+   }
+
+   #tableTrainer tbody tr:hover {
+       background-color: #343a40;  /* Hover yang lebih gelap */
+   }
+
+   #tableTrainer .btn-group .btn {
+       margin-right: 5px;  /* Spacing antar tombol */
+   }
+
+   /* Styling untuk pagination DataTables */
+   .dataTables_wrapper .dataTables_paginate .paginate_button {
+       background: #495057;
+       color: #fff;
+       border: 1px solid #6c757d;
+       border-radius: 4px;
+       padding: 5px 10px;
+       margin: 0 2px;
+   }
+
+   .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+       background: #6c757d;
+   }
+
+   .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+       background: #007bff;
+       color: #fff;
+   }
+
+   @media (max-width: 768px) {
+       #tableTrainer th, #tableTrainer td {
+           padding: 8px;
+       }
+   }
 
 .hero-area {
   background-image: url("../images/slider/slider-bg-1.jpg");
