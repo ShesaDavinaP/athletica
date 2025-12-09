@@ -11,7 +11,7 @@
 
     <style>
         body {
-            background: #1e1e1e;
+            background: #EFEFEF;
             height: 100vh;
             display: flex;
             justify-content: center;
@@ -19,7 +19,7 @@
         }
 
         .create-card {
-            background: #fff;
+            background: #343A40;
             border-radius: 12px;
             padding: 40px 30px;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
@@ -34,8 +34,8 @@
         }
 
         .btn-main {
-            background: #212529;
-            color: #fff;
+            background: #EFEFEF;
+            color: #343A40;
             width: 100%;
             padding: 10px;
             border-radius: 8px;
@@ -44,7 +44,7 @@
         }
 
         .btn-main:hover {
-            background: #343a40;
+            background: #606b76;
         }
     </style>
 </head>
@@ -57,20 +57,20 @@
         @if (Session::get('error'))
             <div class="alert alert-danger">{{ Session::get('error') }}</div>
         @endif
-        <h3>Edit Classes Data</h3>
+        <h3 class="text-light">Edit Classes Data</h3>
         <form method="POST" action="{{ route('admin.classes.update', $class['id']) }}" enctype="multipart/form-data">
             @csrf
             @method('PUT')
             <div class="mb-3">
-                <label for="class_name">Class Name</label>
+                <label for="class_name" class="text-light">Class Name</label>
                 <input type="text" name="class_name" id="class_name" value="{{ $class['class_name'] }}"
                     class="form-control">
                 @error('class_name')
                     <small class="text-danger">{{ $message }}</small>
                 @enderror
             </div>
-            <div class="col-6">
-                <label for="Class Image" class="form-label">Class Image</label>
+            <div class="mb-3">
+                <label for="Class Image" class="form-label text-light">Class Image</label>
                 <img src="{{ asset('storage/' . $class['image']) }}" width="120">
                 <input type="file" name="image" id="image"
                     class="form-control @error('image') is-invalid @enderror">

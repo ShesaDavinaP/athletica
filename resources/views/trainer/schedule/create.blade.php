@@ -11,7 +11,7 @@
 
     <style>
         body {
-            background: #1e1e1e;
+            background: #EFEFEF;
             height: 100vh;
             display: flex;
             justify-content: center;
@@ -19,7 +19,7 @@
         }
 
         .create-card {
-            background: #fff;
+            background: #343A40;
             border-radius: 12px;
             padding: 40px 30px;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
@@ -34,8 +34,8 @@
         }
 
         .btn-main {
-            background: #212529;
-            color: #fff;
+            background: #EFEFEF;
+            color: #343A40;
             width: 100%;
             padding: 10px;
             border-radius: 8px;
@@ -44,7 +44,7 @@
         }
 
         .btn-main:hover {
-            background: #343a40;
+            background: #606b76;
         }
     </style>
 </head>
@@ -57,11 +57,11 @@
         @if (Session::get('error'))
             <div class="alert alert-danger">{{ Session::get('error') }}</div>
         @endif
-        <h3>Create Schedule</h3>
+        <h3 class="text-light">Create Schedule</h3>
         <form method="POST" action="{{ route('trainer.schedules.store') }}">
             @csrf
             <div class="mb-3">
-                <label for="class_id">Class :</label>
+                <label for="class_id" class="text-light">Class :</label>
                 <select name="class_id" id="class_id" class="form-select @error('class_id') is-invalid @enderror">
                     <option disabled hidden selected>Class Select</option>
                     @foreach ($classes as $class)
@@ -73,7 +73,7 @@
                 @enderror
             </div>
             <div class="mb-3">
-                <label for="class_id">Date :</label>
+                <label for="date" class="text-light">Date :</label>
                 <input type="date" name="date" id="date" class="form-control @error('date') is-invalid @enderror"
                     placeholder="Date">
                 @error('date')
@@ -81,7 +81,15 @@
                 @enderror
             </div>
             <div class="mb-3">
-                <label for="class_id">Start time :</label>
+                <label for="price" class="text-light">Price :</label>
+                <input type="number" class="form-control @error('price') is-invalid @enderror"
+                    placeholder="Rp. ..." name="price" id="price">
+                @error('price')
+                    <small class="text-danger">{{ $message }}</small>
+                @enderror
+            </div>
+            <div class="mb-3">
+                <label for="start_time" class="text-light">Start time :</label>
                 <input type="time" class="form-control @error('start_time') is-invalid @enderror"
                     placeholder="start_time" name="start_time" id="start_time">
                 @error('start_time')
@@ -89,7 +97,7 @@
                 @enderror
             </div>
             <div class="mb-3">
-                <label for="class_id">End time :</label>
+                <label for="end_time" class="text-light">End time :</label>
                 <input type="time" class="form-control @error('end_time') is-invalid @enderror"
                     placeholder="end_time" name="end_time" id="end_time">
                 @error('end_time')

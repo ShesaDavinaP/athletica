@@ -1,20 +1,17 @@
 <?php
 
 use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\BookingController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ClassController;
-use App\Http\Controllers\MembershipController;
 use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\TrainerDashboardController;
+use App\Models\Booking;
 
 Route::get('/', function () {
     return view('home');
 })->name('home');
-
-Route::get('/contact', function () {
-    return view('contact');
-})->name('contact');
 
 Route::get('/login', function () {
     return view('auth.login');
@@ -28,12 +25,26 @@ Route::post('/signup', [UserController::class, 'register'])->name('signup.regist
 Route::post('/login', [UserController::class, 'loginAuth'])->name('login.auth');
 Route::get('/logout', [UserController::class, 'logout'])->name('logout');
 
+Route::middleware('isUser')->group(function () {
+    Route::prefix('/bookings')->name('bookings.')->group(function () {
+        Route::post('/', [BookingController::class, 'store'])->name('store');
+        Route::get('/{bookingId}/order', [BookingController::class, 'bookingOrderPage'])->name('order');
+        Route::post('/qrcode', [BookingController::class, 'createQrcode'])->name('qrcode');
+        Route::get('/{bookingId}/payment', [BookingController::class, 'bookingPaymentPage'])->name('payment.page');
+        Route::patch('/{bookingId}/payment/update', [BookingController::class, 'updateStatusBooking'])->name('payment.update');
+        Route::get('/{bookingId}/show', [BookingController::class, 'show'])->name('show');
+        Route::get('/{bookingId}/export/pdf', [BookingController::class, 'exportPdf'])->name('export.pdf');
+        Route::get('/list', [BookingController::class, 'index'])->name('index');
+    });
+});
+
 Route::get('/schedules/active', [ScheduleController::class, 'homeSchedules'])->name('home.schedules.active');
+Route::get('/schedules/{class_id}/', [ClassController::class, 'classSchedule'])->name('schedules.detail');
 
 // ADMIN
 Route::middleware('isAdmin')->prefix('/admin')->name('admin.')->group(function () {
-
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/bookings/chart', [BookingController::class, 'dataChart'])->name('chart');
 
     // PETUGAS(TRAINER)
     Route::prefix('/trainers')->name('trainers.')->group(function () {
@@ -50,20 +61,6 @@ Route::middleware('isAdmin')->prefix('/admin')->name('admin.')->group(function (
         Route::get('/datatables', [UserController::class, 'datatables'])->name('datatables');
     });
 
-    // MEMBERSHIP
-    Route::prefix('/memberships')->name('memberships.')->group(function () {
-        Route::get('/', [MembershipController::class, 'index'])->name('index');
-        Route::get('/create', [MembershipController::class, 'create'])->name('create');
-        Route::post('/store', [MembershipController::class, 'store'])->name('store');
-        Route::get('/edit/{id}', [MembershipController::class, 'edit'])->name('edit');
-        Route::put('/update/{id}', [MembershipController::class, 'update'])->name('update');
-        Route::delete('/delete/{id}', [MembershipController::class, 'destroy'])->name('delete');
-        Route::get('/trash', [MembershipController::class, 'trash'])->name('trash');
-        Route::patch('/restore/{id}', [MembershipController::class, 'restore'])->name('restore');
-        Route::delete('/delete-permanent/{id}', [MembershipController::class, 'deletePermanent'])->name('delete_permanent');
-        Route::get('/export', [MembershipController::class, 'exportExcel'])->name('export');
-    });
-
     // KELAS
     Route::prefix('/classes')->name('classes.')->group(function () {
         Route::get('/', [ClassController::class, 'index'])->name('index');
@@ -76,6 +73,7 @@ Route::middleware('isAdmin')->prefix('/admin')->name('admin.')->group(function (
         Route::patch('/restore/{id}', [ClassController::class, 'restore'])->name('restore');
         Route::delete('/delete-permanent/{id}', [ClassController::class, 'deletePermanent'])->name('delete_permanent');
         Route::get('/export', [ClassController::class, 'exportExcel'])->name('export');
+        Route::get('/datatables', [ClassController::class, 'datatables'])->name('datatables');
     });
 });
 
@@ -96,5 +94,10 @@ Route::middleware('isTrainer')->prefix('/trainer')->name('trainer.')->group(func
         Route::patch('/restore/{id}', [ScheduleController::class, 'restore'])->name('restore');
         Route::delete('/delete-permanent/{id}', [ScheduleController::class, 'deletePermanent'])->name('delete_permanent');
         Route::get('/export', [ScheduleController::class, 'exportExcel'])->name('export');
+        Route::get('/datatables', [ScheduleController::class, 'datatables'])->name('datatables');
     });
+
+    // BOOKING
+    Route::get('/bookings', [BookingController::class, 'trainerBookings'])->name('bookings');
+    Route::post('/bookings/{booking}/attend', [BookingController::class, 'markAttended'])->name('bookings.attend');
 });

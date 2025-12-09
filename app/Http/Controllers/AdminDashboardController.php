@@ -13,8 +13,7 @@ class AdminDashboardController extends Controller
     {
         $classes = ClassModel::with('trainer')->get();
         $trainers = User::where('role', 'trainer')->get();
-        $memberships = Membership::all();
 
-        return view('admin.dashboard', compact('classes', 'trainers', 'memberships'));
+        return view('admin.dashboard', compact('classes', 'trainers'));
     }
 }

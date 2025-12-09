@@ -11,7 +11,7 @@
 
     <style>
         body {
-            background: #1e1e1e;
+            background: #EFEFEF;
             height: 100vh;
             display: flex;
             justify-content: center;
@@ -19,7 +19,7 @@
         }
 
         .create-card {
-            background: #fff;
+            background: #343A40;
             border-radius: 12px;
             padding: 40px 30px;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
@@ -34,8 +34,8 @@
         }
 
         .btn-main {
-            background: #212529;
-            color: #fff;
+            background: #EFEFEF;
+            color: #343A40;
             width: 100%;
             padding: 10px;
             border-radius: 8px;
@@ -44,7 +44,7 @@
         }
 
         .btn-main:hover {
-            background: #343a40;
+            background: #606b76;
         }
     </style>
 </head>
@@ -57,11 +57,11 @@
         @if (Session::get('error'))
             <div class="alert alert-danger">{{ Session::get('error') }}</div>
         @endif
-        <h3>Create Classes Data</h3>
+        <h3 class="text-light">Create Classes Data</h3>
         <form method="POST" action="{{ route('admin.classes.store') }}" enctype="multipart/form-data">
             @csrf
             <div class="mb-3">
-                <label for="class_name">Class Name</label>
+                <label for="class_name" class="text-light">Class Name</label>
                 <select name="class_name" id="class_name"
                     class="form-control @error('class_name') is-invalid @enderror">
                     <option disabled hidden selected>Class Select</option>
@@ -73,8 +73,8 @@
                     <small class="text-danger">{{ $message }}</small>
                 @enderror
             </div>
-            <div class="col-6">
-                <label for="Class Image" class="form-label">Class Image</label>
+            <div class="mb-3">
+                <label for="Class Image" class="form-label text-light">Class Image</label>
                 <input type="file" name="image" id="image"
                     class="form-control @error('image') is-invalid @enderror">
                 @error('image')
@@ -82,7 +82,7 @@
                 @enderror
             </div>
             <div class="mb-3">
-                <label for="trainer_id">Trainer</label>
+                <label for="trainer_id" class="text-light">Trainer</label>
                 <select name="trainer_id" id="trainer_id"
                     class="form-control @error('trainer_id') is-invalid @enderror">
                     <option disabled hidden selected>Trainer Select</option>

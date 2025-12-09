@@ -8,11 +8,9 @@
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
         @endif
+        <h4 class="mb-5">Welcome, {{ Auth::user()->name }}</h5>
 
-        <h3 class="text-light mb-3">Trainer Dashboard</h3>
-        <h5 class="text-secondary mb-5">Welcome, {{ Auth::user()->name }}</h5>
-
-        <h4 class="text-warning mb-4 text-center fw-bold">Your Schedules</h4>
+        <h4 class="mb-4 text-center fw-bold">Your Schedules</h4>
 
         <div class="row g-4 justify-content-center">
             @forelse ($schedules as $schedule)
@@ -32,7 +30,7 @@
                         </div>
 
                         <div class="card-body d-flex flex-column">
-                            <h5 class="card-title text-warning text-center mb-2">
+                            <h5 class="card-title text-center mb-2">
                                 {{ $schedule->class->class_name ?? 'Unknown Class' }}
                             </h5>
 
@@ -45,12 +43,6 @@
                             <p class="text-center mb-3 small">
                                 <strong>Capacity:</strong> {{ $schedule->class->capacity ?? '-' }} Members
                             </p>
-
-                            <div class="text-center mt-auto">
-                                <button class="btn btn-outline-warning btn-sm" onclick="toggleDetail({{ $schedule->id }})">
-                                    View Details
-                                </button>
-                            </div>
                         </div>
                     </div>
 
@@ -74,41 +66,3 @@
         </div>
     </div>
 @endsection
-
-@push('script')
-    <script>
-        function toggleDetail(id) {
-            let el = document.getElementById('detail-' + id);
-            if (el.style.display === 'none' || el.style.display === '') {
-                el.style.display = 'block';
-                el.style.opacity = 0;
-                setTimeout(() => el.style.opacity = 1, 50);
-            } else {
-                el.style.opacity = 0;
-                setTimeout(() => el.style.display = 'none', 200);
-            }
-        }
-    </script>
-
-    <style>
-        .schedule-card {
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .schedule-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 6px 15px rgba(255, 255, 255, 0.1);
-        }
-
-        .detail-card {
-            opacity: 0;
-            animation: fadeIn 0.4s forwards;
-        }
-
-        @keyframes fadeIn {
-            to {
-                opacity: 1;
-            }
-        }
-    </style>
-@endpush

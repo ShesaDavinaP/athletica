@@ -16,6 +16,7 @@ class Schedule extends Model
         'date',
         'start_time',
         'end_time',
+        'price',
         'status',
     ];
 
@@ -27,5 +28,10 @@ class Schedule extends Model
     public function trainer()
     {
         return $this->belongsTo(User::class, 'trainer_id');
+    }
+
+    public function bookings()
+    {
+        return $this->hasMany(Booking::class);
     }
 }

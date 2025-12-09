@@ -11,7 +11,7 @@
 
     <style>
         body {
-            background: #1e1e1e;
+            background: #EFEFEF;
             height: 100vh;
             display: flex;
             justify-content: center;
@@ -19,7 +19,7 @@
         }
 
         .create-card {
-            background: #fff;
+            background: #343A40;
             border-radius: 12px;
             padding: 40px 30px;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
@@ -34,8 +34,8 @@
         }
 
         .btn-main {
-            background: #212529;
-            color: #fff;
+            background: #EFEFEF;
+            color: #343A40;
             width: 100%;
             padding: 10px;
             border-radius: 8px;
@@ -44,7 +44,7 @@
         }
 
         .btn-main:hover {
-            background: #343a40;
+            background: #606b76;
         }
     </style>
 </head>
@@ -57,12 +57,12 @@
         @if (Session::get('error'))
             <div class="alert alert-danger">{{ Session::get('error') }}</div>
         @endif
-        <h3>Create Trainer Data</h3>
+        <h3 class="text-light">Create Trainer Data</h3>
         <form method="POST" action="{{ route('admin.trainers.store') }}">
             @csrf
             <div class="mb-3">
-                <input type="text" class="form-control @error('name') is-invalid @enderror"
-                    placeholder="Full Name" name="name" id="name">
+                <input type="text" class="form-control @error('name') is-invalid @enderror" placeholder="Full Name"
+                    name="name" id="name">
                 @error('name')
                     <small class="text-danger">{{ $message }}</small>
                 @enderror

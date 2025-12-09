@@ -8,6 +8,8 @@ use App\Models\Schedule;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
+use Yajra\DataTables\Facades\DataTables;
+
 
 class ClassController extends Controller
 {
@@ -19,6 +21,39 @@ class ClassController extends Controller
         $classes = ClassModel::all();
         return view('admin.class.index', compact('classes'));
     }
+
+    public function datatables()
+    {
+        $classes = ClassModel::with('trainer')->get();
+        return DataTables::of($classes)
+            ->addIndexColumn()
+            ->addColumn('trainer_id', function ($class) {
+                return $class->trainer ? $class['trainer']['name'] : '-';
+            })
+            ->addColumn('btnActions', function ($class) {
+                $btnDetail = '<button class="btn btn-sm btn-secondary" onclick=\'showModal(' . json_encode($class) . ')\'>Detail</button>';
+                $btnEdit = '<a href="' . route('admin.classes.edit', $class['id']) . '" class="btn btn-sm btn-info">Edit</a>';
+                $btnDelete = '<form action="' . route('admin.classes.delete', $class['id']) . '" method="POST" class="d-inline">' .
+                    csrf_field() . method_field('DELETE') . '<button type="submit" class="btn btn-sm btn-danger">Delete</button></form>';
+                return '<div class="d-flex align-items-center gap-2">' . $btnDetail . $btnEdit . $btnDelete . '</div>';
+            })
+            ->rawColumns(['trainer_id', 'btnActions'])
+            ->make(true);
+    }
+
+    public function classSchedule($classId)
+    {
+        $class = ClassModel::with(['schedules', 'schedules.trainer'])
+            ->findOrFail($classId);
+
+        // kelompokkan berdasarkan tanggal
+        $groupedSchedules = $class->schedules
+            ->sortBy(['date', 'start_time'])
+            ->groupBy('date');
+
+        return view('schedule.detail-class', compact('class', 'groupedSchedules'));
+    }
+
 
     /**
      * Show the form for creating a new resource.

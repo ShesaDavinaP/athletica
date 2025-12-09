@@ -90,7 +90,7 @@ class UserController extends Controller
         ->addIndexColumn()
         ->addColumn('role', function($trainer) {
             if ($trainer['role'] == 'trainer') {
-                return '<span class="badge badge-primary">Trainer</span>';
+                return '<span class="badge bg-info text-dark">Trainer</span>';
             }
         })
         ->addColumn('btnActions', function($trainer) {
@@ -101,7 +101,7 @@ class UserController extends Controller
                             <button type="submit" class="btn btn-sm btn-danger">Delete</button>
                         </form>';
 
-            return '<div class="d-flex">' . $btnEdit . $btnDelete . '</div>';
+            return '<div class="d-flex align-items-center gap-2">' . $btnEdit . $btnDelete . '</div>';
         })
         ->rawColumns(['role', 'btnActions'])
         ->make(true);
@@ -122,7 +122,7 @@ class UserController extends Controller
     {
         $request->validate([
             'name' => 'required|min:3',
-            'email' => 'required|email:dns|unique:users,email',
+            'email' => 'required|unique:users,email',
             'password' => 'required|min:6'
         ], [
             'name.required' => 'Nama harus diisi',

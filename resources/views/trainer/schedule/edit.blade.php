@@ -11,7 +11,7 @@
 
     <style>
         body {
-            background: #1e1e1e;
+            background: #EFEFEF;
             height: 100vh;
             display: flex;
             justify-content: center;
@@ -19,7 +19,7 @@
         }
 
         .create-card {
-            background: #fff;
+            background: #343A40;
             border-radius: 12px;
             padding: 40px 30px;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
@@ -34,8 +34,8 @@
         }
 
         .btn-main {
-            background: #212529;
-            color: #fff;
+            background: #EFEFEF;
+            color: #343A40;
             width: 100%;
             padding: 10px;
             border-radius: 8px;
@@ -44,7 +44,7 @@
         }
 
         .btn-main:hover {
-            background: #343a40;
+            background: #606b76;
         }
     </style>
 </head>
@@ -57,7 +57,7 @@
         @if (Session::get('error'))
             <div class="alert alert-danger">{{ Session::get('error') }}</div>
         @endif
-        <h3>Edit Schedule</h3>
+        <h3 class="text-light">Edit Schedule</h3>
         <form method="POST" action="{{ route('trainer.schedules.update', $schedule['id']) }}">
             @csrf
             @method('PUT')
@@ -70,15 +70,16 @@
                 @enderror
             </div>
             <div class="mb-3">
-                <label for="class_id">Date :</label>
-                <input type="date" name="date" id="date" class="form-control @error('date') is-invalid @enderror"
-                    placeholder="Date" value="{{ $schedule['date'] }}">
+                <label for="date">Date :</label>
+                <input type="date" name="date" id="date"
+                    class="form-control @error('date') is-invalid @enderror" placeholder="Date"
+                    value="{{ $schedule['date'] }}">
                 @error('date')
                     <small class="text-danger">{{ $message }}</small>
                 @enderror
             </div>
             <div class="mb-3">
-                <label for="class_id">Start time :</label>
+                <label for="start_time">Start time :</label>
                 <input type="time" class="form-control @error('start_time') is-invalid @enderror"
                     placeholder="start_time" name="start_time" id="start_time" value="{{ $schedule['start_time'] }}">
                 @error('start_time')
@@ -86,10 +87,18 @@
                 @enderror
             </div>
             <div class="mb-3">
-                <label for="class_id">End time :</label>
+                <label for="end_time">End time :</label>
                 <input type="time" class="form-control @error('end_time') is-invalid @enderror"
                     placeholder="end_time" name="end_time" id="end_time" value="{{ $schedule['end_time'] }}">
                 @error('end_time')
+                    <small class="text-danger">{{ $message }}</small>
+                @enderror
+            </div>
+            <div class="mb-3">
+                <label for="price">Price :</label>
+                <input type="number" class="form-control @error('price') is-invalid @enderror" placeholder="Rp. ..."
+                    name="price" id="price" value="{{ $schedule['price'] }}">
+                @error('price')
                     <small class="text-danger">{{ $message }}</small>
                 @enderror
             </div>

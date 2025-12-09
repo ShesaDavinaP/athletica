@@ -58,8 +58,8 @@ class User extends Authenticatable
         return $this->hasMany(Schedule::class, 'trainer_id');
     }
 
-    public function membership()
+    public function bookings()
     {
-        return $this->belongsTo(Membership::class);
+        return $this->hasMany(Booking::class);
     }
 }

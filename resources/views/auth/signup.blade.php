@@ -11,15 +11,15 @@
 
     <style>
         body {
-            background: #1e1e1e;
+            background: #EFEFEF;
             height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
         }
 
-        .login-card {
-            background: #fff;
+        .card {
+            background: #343A40;
             border-radius: 12px;
             padding: 40px 30px;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
@@ -27,15 +27,15 @@
             max-width: 700px;
         }
 
-        .login-card h3 {
+        .card h3 {
             font-weight: 600;
             margin-bottom: 25px;
             text-align: center;
         }
 
         .btn-main {
-            background: #212529;
-            color: #fff;
+            background: #EFEFEF;
+            color: #343A40;
             width: 100%;
             padding: 10px;
             border-radius: 8px;
@@ -44,14 +44,14 @@
         }
 
         .btn-main:hover {
-            background: #343a40;
+            background: #606b76;
         }
     </style>
 </head>
 
 <body>
-    <div class="login-card">
-        <h3>Sign Up to Athletica</h3>
+    <div class="card">
+        <h3 class="text-light">Sign Up to Athletica</h3>
         <form method="POST" action="{{ route('signup.register') }}">
             @csrf
             <div class="row mb-4">
@@ -88,7 +88,7 @@
             </div>
             <button type="submit" class="btn btn-main">Sign Up</button>
         </form>
-        <div class="mt-3 text-center">
+        <div class="mt-3 text-center text-light">
             <small>Already have an account? <a href="{{ route('login') }}">Login</a></small><br>
             <small>Back to <a href="{{ route('home') }}">Home</a></small>
         </div>

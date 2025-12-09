@@ -9,5 +9,22 @@ class Booking extends Model
 {
     use SoftDeletes;
 
-    protected $fillable = ['user_id', 'class_id', 'date','status'];
+    protected $fillable = ['user_id', 'schedule_id', 'date','status'];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function schedule()
+    {
+        return $this->belongsTo(Schedule::class);
+    }
+
+
+    public function bookingPayment()
+    {
+        return $this->hasOne(BookingPayment::class);
+    }
 }
+

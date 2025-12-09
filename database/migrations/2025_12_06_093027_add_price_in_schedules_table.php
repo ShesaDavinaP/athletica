@@ -11,9 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('memberships', function (Blueprint $table) {
-            $table->date('start_date')->nullable()->change();
-            $table->date('end_date')->nullable()->change();
+        Schema::table('schedules', function (Blueprint $table) {
+            $table->integer('price')->after('end_time')->default(0);
         });
     }
 
@@ -22,6 +21,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
+        Schema::table('schedules', function (Blueprint $table) {
+            $table->dropColumn('price');
+        });
     }
 };

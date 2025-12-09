@@ -1,113 +1,144 @@
 @extends('template.app')
 
 @section('content')
-    <div class="container mt-5 pt-4">
-        @if (Session::get('success'))
-            <div class="alert alert-success alert-dismissible fade show" role="alert">
-                {{ Session::get('success') }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
-        @endif
+    <div class="container mt-3">
+        <div class="container mt-5 pt-4" style="margin-top: 6rem !important;">
+            @if (Session::get('success'))
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    {{ Session::get('success') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            @endif
+            @if (Session::get('error'))
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    {{ Session::get('error') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            @endif
 
-        <div class="d-flex justify-content-between align-items-center mb-4 px-2">
-            <h4 class="text-light m-0">Schedules</h4>
-            <div class="d-flex gap-2">
-                <a href="{{ route('trainer.schedules.trash') }}" class="btn btn-outline-light px-4 shadow-sm">Trash Bin</a>
-                <a href="{{ route('trainer.schedules.export') }}" class="btn btn-outline-light px-4 shadow-sm">Export
-                    (.xlsx)</a>
-                <a href="{{ route('trainer.schedules.create') }}" class="btn btn-outline-light px-4 shadow-sm">+ Add
-                    Data</a>
+            <div class="d-flex justify-content-between align-items-center mb-4 px-2">
+                <h4 class="m-0">Data Schedules</h4>
+                <div class="d-flex gap-2">
+                    <a href="{{ route('trainer.schedules.trash') }}" class="btn btn-outline-dark px-4 shadow-sm">
+                        Trash Bin
+                    </a>
+                    <a href="{{ route('trainer.schedules.export') }}" class="btn btn-outline-dark px-4 shadow-sm">
+                        Export (.xlsx)
+                    </a>
+                    <a href="{{ route('trainer.schedules.create') }}" class="btn btn-outline-dark px-4 shadow-sm">
+                        + Add Data
+                    </a>
+                </div>
             </div>
-        </div>
-        <div class="table-responsive">
-            <table class="table table-bordered table-dark table-hover align-middle text-center mb-5"
-                style="border-color: #444;">
-                <thead class="table-secondary text-dark">
-                    <tr>
-                        <th></th>
-                        <th>Class Name</th>
-                        <th>Date</th>
-                        <th>Start & End Time</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach ($schedules as $key => $item)
+
+            <div class="table-responsive">
+                <table
+                    class="table table-bordered table-dark table-hover table-striped align-middle text-center mb-5 tabel-data"
+                    style="border-color: #444;" id="tableSchedule">
+                    <thead class="table-secondary text-dark fw-bold">
                         <tr>
-                            <td>{{ $key + 1 }}</td>
-                            <td>{{ $item['class']['class_name'] ?? '-' }}</td>
-                            <td>{{ $item['date'] }}</td>
-                            <td>{{ \Carbon\Carbon::parse($item->start_time)->format('H:i') }}
-                                    - {{ \Carbon\Carbon::parse($item->end_time)->format('H:i') }}</td>
-                            <td>
-                                <button class="btn btn-sm btn-secondary"
-                                    onclick="toggleDetail({{ $key }})">Detail</button>
-                                <a href="{{ route('trainer.schedules.edit', $item['id']) }}"
-                                    class="btn btn-sm btn-info">Edit</a>
-                                <form action="{{ route('trainer.schedules.delete', $item['id']) }}" method="POST"
-                                    style="display:inline;">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
-                                </form>
-                            </td>
+                            <th>#</th>
+                            <th>Class Name</th>
+                            <th>Date</th>
+                            <th>Start & End Time</th>
+                            <th>Price</th>
+                            <th>Action</th>
                         </tr>
-                        <tr id="detail-{{ $key }}" style="display:none; background-color:#333;">
-                            <td colspan="5" class="text-start">
-                                <h5><strong>Detail</strong></h5>
-
-                                <strong>Class Image:</strong> <br>
-                                @if (!empty($item['class']['image']))
-                                    <img src="{{ asset('storage/' . $item['class']['image']) }}" width="120"
-                                        alt="Class Image" class="rounded mb-2"><br>
-                                @else
-                                    <em>No image available</em><br>
-                                @endif
-
-                                <strong>Trainer:</strong> {{ $item['class']['trainer']['name'] ?? '-' }} <br>
-                                <strong>Description:</strong> {{ $item['class']['description'] ?? '-' }} <br>
-                                <strong>Capacity:</strong> {{ $item['class']['capacity'] ?? '-' }} Members
-                            </td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
+                    </thead>
+                </table>
+                <div class="modal fade" id="modalDetail" tabindex="-1" aria-labelledby="modalDetail" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h1 class="modal-title fs-5" id="modalDetail">Schedule Detail</h1>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                    aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body" id="modalDetailBody">
+                                ...
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
-    <style>
-        .detail-row {
-            height: 0;
-            overflow: hidden;
-            opacity: 0;
-            transition: all 0.4s ease;
-        }
-
-        .detail-row.show {
-            height: auto;
-            opacity: 1;
-            padding: 15px 10px;
-        }
-    </style>
 @endsection
 
 @push('script')
-<script>
-    function toggleDetail(index) {
-        const row = document.getElementById('detail-' + index);
+    <script>
+        $(function() {
+            $("#tableSchedule").DataTable({
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('trainer.schedules.datatables') }}",
+                columns: [{
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'class_id',
+                        name: 'class_id',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'date',
+                        name: 'date',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'start_end_time',
+                        name: 'start_end_time',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'price',
+                        name: 'price',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'btnActions',
+                        name: 'btnActions',
+                        orderable: false,
+                        searchable: false
+                    },
+                ]
+            })
+        })
+    </script>
 
-        if (!row.classList.contains('show')) {
-            row.classList.add('show');
-            row.style.display = 'table-row';
-        } else {
-            // buat smooth hide, tunggu transisi dulu baru disembunyiin
-            row.classList.remove('show');
-            setTimeout(() => {
-                if (!row.classList.contains('show')) {
-                    row.style.display = 'none';
-                }
-            }, 400); // sama kayak durasi transition di CSS
+    <script>
+        function showModal(item) {
+            let image = "{{ asset('storage') }}" + "/" + item.class.image;
+            //menyiapkan konten HTML yang akan ditambahkan
+            // backtip (diatas tab) : menulis string lebih dari 1 baris
+            let content = `
+            <img src="${image}" width="120" class="d-block mx-auto my-3">
+            <ul>
+                <li>Class : ${item.class.class_name}</li>
+                <li>Trainer : ${item.class.trainer.name}</li>
+                <li>Capacity : ${item.class.capacity}</li>
+                <li>Price : ${item.price}</li>
+                <li>Description : ${item.class.description}</li>
+            </ul>
+
+            `;
+            //document.querySelector() mengambil element HTML, # berdasarkan id
+            let modalDetailBody = document.querySelector('#modalDetailBody');
+            //InnerHTML simpan konten html yang dibuat diatas ke element HTML id="modalDetailBody"
+            modalDetailBody.innerHTML = content;
+            let modalDetail = document.querySelector('#modalDetail');
+            //Munculkan modal boostrap, modal yang id nya id="modalDetail"
+            new bootstrap.Modal(modalDetail).show();
         }
-    }
-</script>
+    </script>
 @endpush
-

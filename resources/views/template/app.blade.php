@@ -4,17 +4,25 @@
 <head>
     <meta charset="utf-8">
     <title>Athletica</title>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
     {{-- Jquery (prioritas) --}}
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1B8GkJ7Sk7lFj9lqfG/2yvjVYdHwT19Gd6kK0VJGpS1Z8m+9Qz8/F7cYa7Rj8nYwSA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.3.4/css/dataTables.dataTables.min.css">
+
 
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 
 <body>
-    <header class="navigation fixed-top bg-dark">
+    <header class="navigation fixed-top">
         <div class="container">
             <nav class="navbar navbar-expand-lg navbar-light">
                 <a class="navbar-brand fw-bold text-light" href="{{ route('home') }}">
@@ -42,9 +50,6 @@
                                         <a class="dropdown-item" href="{{ route('admin.trainers.index') }}">Trainers</a>
                                     </li>
                                     <li>
-                                        <a class="dropdown-item" href="{{ route('admin.memberships.index')}}">Memberships</a>
-                                    </li>
-                                    <li>
                                         <a class="dropdown-item" href="{{ route('admin.classes.index') }}">Classes</a>
                                     </li>
                                 </ul>
@@ -54,21 +59,16 @@
                                 <a class="nav-link" href="{{ route('trainer.dashboard') }}">Dashboard</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="{{ route('trainer.schedules.index') }}">Schedule</a>
+                                <a class="nav-link" href="{{ route('trainer.schedules.index') }}">Schedules</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{route('trainer.bookings')}}">Members</a>
                             </li>
                         @else
                             <li class="nav-item"><a class="nav-link active" href="{{ route('home') }}">Home</a></li>
-                            <li class="nav-item"><a class="nav-link" href="{{ route('home.schedules.active') }}">Classes</a></li>
-                            {{-- <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="#" id="classesDropdown" role="button"
-                                    data-bs-toggle="dropdown" aria-expanded="false">Classes</a>
-                                <ul class="dropdown-menu" aria-labelledby="classesDropdown">
-                                    <li><a class="dropdown-item" href="#">Classes</a></li>
-                                    <li><a class="dropdown-item" href="#">Trainers</a></li>
-                                    <li><a class="dropdown-item" href="#">Membership</a></li>
-                                </ul>
-                            </li> --}}
-                            <li class="nav-item"><a class="nav-link" href="{{ route('contact') }}">Contact</a></li>
+                            <li class="nav-item"><a class="nav-link"
+                                    href="{{ route('home.schedules.active') }}">Classes</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{route('bookings.index')}}">Booking</a></li>
                         @endif
                         <li class="nav-item">
                             @if (Auth::check())
@@ -91,6 +91,9 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     {{-- datatables --}}
     <script src="https://cdn.datatables.net/2.3.4/js/dataTables.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     @stack('script')
 </body>
+
 </html>

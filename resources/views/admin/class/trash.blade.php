@@ -17,20 +17,21 @@
             @endif
 
             <div class="d-flex justify-content-between align-items-center mb-4 px-2">
-                <h4 class="text-light m-0">Data Trainers</h4>
+                <h4 class="m-0">Data Classes Trash</h4>
                 <div class="d-flex gap-2">
-                    <a href="{{ route('admin.trainers.index') }}" class="btn btn-outline-light px-4 shadow-sm">
+                    <a href="{{ route('admin.classes.index') }}" class="btn btn-outline-dark px-4 shadow-sm">
                         Back
                     </a>
                 </div>
             </div>
 
             <div class="table-responsive">
-                <table class="table table-bordered table-dark table-hover align-middle text-center mb-5"
-                    style="border-color: #444;">
-                    <thead class="table-secondary text-dark">
+                <table
+                    class="table table-bordered table-dark table-hover table-striped align-middle text-center mb-5 tabel-data"
+                    style="border-color: #444;" id="tableClass">
+                    <thead class="table-secondary text-dark fw-bold">
                         <tr>
-                            <th></th>
+                            <th>#</th>
                             <th>Name</th>
                             <th>Trainer</th>
                             <th>Capacity</th>
@@ -65,14 +66,4 @@
                 </table>
             </div>
         </div>
-    </div>
-@endsection
-
-@push('script')
-    <script>
-        function toggleDetail(index) {
-            let row = document.getElementById('detail-' + index);
-            row.style.display = (row.style.display === 'none' || row.style.display === '') ? 'table-row' : 'none';
-        }
-    </script>
-@endpush
+    @endsection

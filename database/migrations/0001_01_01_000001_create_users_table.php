@@ -18,9 +18,6 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->enum('role', ['admin', 'trainer', 'member'])->default('member');
-            $table->foreignId('membership_id')->nullable()->constrained('memberships')->onDelete('set null');
-            $table->date('membership_start')->nullable();
-            $table->date('membership_end')->nullable();
             $table->rememberToken();
             $table->timestamps();
             $table->softDeletes();
