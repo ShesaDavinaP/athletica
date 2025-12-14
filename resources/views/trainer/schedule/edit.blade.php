@@ -62,7 +62,7 @@
             @csrf
             @method('PUT')
             <div class="mb-3">
-                <label for="class_id">Class :</label>
+                <label for="class_id" class="text-light">Class :</label>
                 <input type="text" name="class_id" id="class_id" value="{{ $schedule['class']['class_name'] }}"
                     class="form-control" disabled>
                 @error('class_id')
@@ -70,7 +70,7 @@
                 @enderror
             </div>
             <div class="mb-3">
-                <label for="date">Date :</label>
+                <label for="date" class="text-light">Date :</label>
                 <input type="date" name="date" id="date"
                     class="form-control @error('date') is-invalid @enderror" placeholder="Date"
                     value="{{ $schedule['date'] }}">
@@ -79,7 +79,7 @@
                 @enderror
             </div>
             <div class="mb-3">
-                <label for="start_time">Start time :</label>
+                <label for="start_time" class="text-light">Start time :</label>
                 <input type="time" class="form-control @error('start_time') is-invalid @enderror"
                     placeholder="start_time" name="start_time" id="start_time" value="{{ $schedule['start_time'] }}">
                 @error('start_time')
@@ -87,7 +87,7 @@
                 @enderror
             </div>
             <div class="mb-3">
-                <label for="end_time">End time :</label>
+                <label for="end_time" class="text-light">End time :</label>
                 <input type="time" class="form-control @error('end_time') is-invalid @enderror"
                     placeholder="end_time" name="end_time" id="end_time" value="{{ $schedule['end_time'] }}">
                 @error('end_time')
@@ -95,7 +95,7 @@
                 @enderror
             </div>
             <div class="mb-3">
-                <label for="price">Price :</label>
+                <label for="price" class="text-light">Price :</label>
                 <input type="number" class="form-control @error('price') is-invalid @enderror" placeholder="Rp. ..."
                     name="price" id="price" value="{{ $schedule['price'] }}">
                 @error('price')

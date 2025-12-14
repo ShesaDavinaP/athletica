@@ -7,7 +7,6 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\ClassController;
 use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\TrainerDashboardController;
-use App\Models\Booking;
 
 Route::get('/', function () {
     return view('home');
@@ -28,7 +27,7 @@ Route::get('/logout', [UserController::class, 'logout'])->name('logout');
 Route::middleware('isUser')->group(function () {
     Route::prefix('/bookings')->name('bookings.')->group(function () {
         Route::post('/', [BookingController::class, 'store'])->name('store');
-        Route::get('/{bookingId}/order', [BookingController::class, 'bookingOrderPage'])->name('order');
+        Route::get('/order/schedule/{scheduleId}', [BookingController::class, 'orderFromSchedule'])->name('order.from.schedule');
         Route::post('/qrcode', [BookingController::class, 'createQrcode'])->name('qrcode');
         Route::get('/{bookingId}/payment', [BookingController::class, 'bookingPaymentPage'])->name('payment.page');
         Route::patch('/{bookingId}/payment/update', [BookingController::class, 'updateStatusBooking'])->name('payment.update');

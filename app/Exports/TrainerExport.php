@@ -31,7 +31,7 @@ class TrainerExport implements FromCollection, WithHeadings, WithMapping
             $trainer->name,
             $trainer->email,
             $trainer->role,
-            Carbon::parse($trainer->created_at)->format("d-m-Y")
+            Carbon::parse($trainer->created_at)->format("d F Y")
         ];
     }
 }

@@ -62,13 +62,14 @@
                                 <a class="nav-link" href="{{ route('trainer.schedules.index') }}">Schedules</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="{{route('trainer.bookings')}}">Members</a>
+                                <a class="nav-link" href="{{ route('trainer.bookings') }}">Members</a>
                             </li>
                         @else
                             <li class="nav-item"><a class="nav-link active" href="{{ route('home') }}">Home</a></li>
                             <li class="nav-item"><a class="nav-link"
                                     href="{{ route('home.schedules.active') }}">Classes</a></li>
-                            <li class="nav-item"><a class="nav-link" href="{{route('bookings.index')}}">Booking</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ route('bookings.index') }}">Booking</a>
+                            </li>
                         @endif
                         <li class="nav-item">
                             @if (Auth::check())

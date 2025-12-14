@@ -46,6 +46,14 @@ class ClassController extends Controller
         $class = ClassModel::with(['schedules', 'schedules.trainer'])
             ->findOrFail($classId);
 
+        // Tambahkan perhitungan kapasitas per schedule
+        foreach ($class->schedules as $schedule) {
+            $currentBookings = \App\Models\Booking::where('schedule_id', $schedule->id)->count();
+            $capacity = $class->capacity; // asumsi capacity disimpan di tabel class
+            $schedule->remaining_capacity = max($capacity - $currentBookings, 0);
+            $schedule->capacity = $capacity;
+        }
+
         // kelompokkan berdasarkan tanggal
         $groupedSchedules = $class->schedules
             ->sortBy(['date', 'start_time'])
@@ -154,25 +162,14 @@ class ClassController extends Controller
         }
 
         $class = ClassModel::find($id);
-        // cek jika ada image baru
         if ($request->file('image')) {
-            // ambil lokasi image lama
             $imageSebelumnya = storage_path('app/public/' . $class->image);
-            // cek jika file ada di lokasi tsb
             if (file_exists($imageSebelumnya)) {
-                // hapus file lama
                 unlink($imageSebelumnya);
             }
 
-            // ambil data file dari input
             $image = $request->file('image');
-            // buat nama file di public /storage
-            // nama dibuat baru dan unik untuk menghindari nama file yang sama : <acak>_<waktu>.<ekstensi file>
-            // getClientOriginalExtension() : mengambil ekstensi file asli
             $namaFile = rand(1, 10) . "-image." . $image->getClientOriginalExtension();
-            // simpan file ke public/storage
-            // storeAs('folder tujuan', 'nama file')
-            // visibility('public') : agar file dapat di akses publik
             $path = $image->storeAs("images", $namaFile, "public");
         }
 

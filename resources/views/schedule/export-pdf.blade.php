@@ -93,7 +93,7 @@
 
                 <div class="col-right">
                     <p><span class="label">Date:</span><br>
-                        {{ \Carbon\Carbon::parse($booking->date)->format('d M Y') }}</p>
+                        {{ \Carbon\Carbon::parse($booking->date)->format('d F Y') }}</p>
 
                     <p><span class="label">Time:</span><br>
                         {{ $booking->schedule->start_time }} - {{ $booking->schedule->end_time }}</p>

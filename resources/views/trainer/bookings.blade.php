@@ -40,8 +40,8 @@
                     @foreach ($bookings as $booking)
                         <tr>
                             <td>{{ $booking->user->name }}</td>
-                            <td>{{ $booking->schedule->class->class_name }}</td>
-                            <td>{{ \Carbon\Carbon::parse($booking->date)->format('d M Y') }}</td>
+                            <td>{{ $booking->schedule->class->class_name ?? '-'}}</td>
+                            <td>{{ \Carbon\Carbon::parse($booking->date)->format('d F Y') }}</td>
                             <td>{{ substr($booking->schedule->start_time, 0, 5) }} -
                                 {{ substr($booking->schedule->end_time, 0, 5) }}</td>
 

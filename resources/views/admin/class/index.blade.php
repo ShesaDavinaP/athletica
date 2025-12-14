@@ -32,7 +32,8 @@
             </div>
 
             <div class="table-responsive">
-                <table class="table table-bordered table-dark table-hover table-striped align-middle text-center mb-5 tabel-data"
+                <table
+                    class="table table-bordered table-dark table-hover table-striped align-middle text-center mb-5 tabel-data"
                     style="border-color: #444;" id="tableClass">
                     <thead class="table-secondary text-dark fw-bold">
                         <tr>
@@ -60,6 +61,7 @@
                             </div>
                         </div>
                     </div>
+                </div>
             </div>
         </div>
     </div>
@@ -110,8 +112,6 @@
     <script>
         function showModal(item) {
             let image = "{{ asset('storage') }}" + "/" + item.image;
-            //menyiapkan konten HTML yang akan ditambahkan
-            // backtip (diatas tab) : menulis string lebih dari 1 baris
             let content = `
             <img src="${image}" width="120" class="d-block mx-auto my-3">
             <ul>
@@ -122,12 +122,10 @@
             </ul>
 
             `;
-            //document.querySelector() mengambil element HTML, # berdasarkan id
             let modalDetailBody = document.querySelector('#modalDetailBody');
-            //InnerHTML simpan konten html yang dibuat diatas ke element HTML id="modalDetailBody"
             modalDetailBody.innerHTML = content;
+
             let modalDetail = document.querySelector('#modalDetail');
-            //Munculkan modal boostrap, modal yang id nya id="modalDetail"
             new bootstrap.Modal(modalDetail).show();
         }
     </script>

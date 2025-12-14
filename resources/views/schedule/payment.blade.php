@@ -26,7 +26,7 @@
                                 <tr>
                                     <td><b>Date</b></td>
                                     <td class="text-end">
-                                        <b>{{ \Carbon\Carbon::parse($booking->date)->format('d M Y') }}</b>
+                                        <b>{{ \Carbon\Carbon::parse($booking->date)->format('d F Y') }}</b>
                                     </td>
                                 </tr>
                             </table>

@@ -33,7 +33,7 @@
                                         </h4>
 
                                         <div class="ticket-info">
-                                            <p><b>Date:</b> {{ \Carbon\Carbon::parse($booked->date)->format('d M Y') }}</p>
+                                            <p><b>Date:</b> {{ \Carbon\Carbon::parse($booked->date)->format('d F Y') }}</p>
                                             <p><b>Time:</b> {{ $booked->schedule->start_time }} -
                                                 {{ $booked->schedule->end_time }}</p>
                                             <p><b>Trainer:</b> {{ $booked->schedule->trainer->name ?? '-' }}</p>

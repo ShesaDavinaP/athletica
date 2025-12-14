@@ -119,26 +119,28 @@
     <script>
         function showModal(item) {
             let image = "{{ asset('storage') }}" + "/" + item.class.image;
-            //menyiapkan konten HTML yang akan ditambahkan
-            // backtip (diatas tab) : menulis string lebih dari 1 baris
-            let content = `
-            <img src="${image}" width="120" class="d-block mx-auto my-3">
-            <ul>
-                <li>Class : ${item.class.class_name}</li>
-                <li>Trainer : ${item.class.trainer.name}</li>
-                <li>Capacity : ${item.class.capacity}</li>
-                <li>Price : ${item.price}</li>
-                <li>Description : ${item.class.description}</li>
-            </ul>
 
-            `;
-            //document.querySelector() mengambil element HTML, # berdasarkan id
-            let modalDetailBody = document.querySelector('#modalDetailBody');
-            //InnerHTML simpan konten html yang dibuat diatas ke element HTML id="modalDetailBody"
-            modalDetailBody.innerHTML = content;
-            let modalDetail = document.querySelector('#modalDetail');
-            //Munculkan modal boostrap, modal yang id nya id="modalDetail"
-            new bootstrap.Modal(modalDetail).show();
+            let members = 'Belum ada member yang booking';
+            if (item.bookings && item.bookings.length > 0) {
+                members = item.bookings
+                    .map(b => b.user.name)
+                    .join(', ');
+            }
+
+            let content = `
+        <img src="${image}" width="120" class="d-block mx-auto my-3">
+        <ul>
+            <li><b>Class :</b> ${item.class.class_name}</li>
+            <li><b>Trainer :</b> ${item.class.trainer.name}</li>
+            <li><b>Capacity :</b> ${item.class.capacity}</li>
+            <li><b>Price :</b> Rp ${item.price}</li>
+            <li><b>Description :</b> ${item.class.description}</li>
+            <li><b>Members :</b> ${members}</li>
+        </ul>
+    `;
+
+            document.querySelector('#modalDetailBody').innerHTML = content;
+            new bootstrap.Modal(document.querySelector('#modalDetail')).show();
         }
     </script>
 @endpush

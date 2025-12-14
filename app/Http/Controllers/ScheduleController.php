@@ -27,12 +27,24 @@ class ScheduleController extends Controller
 
     public function datatables()
     {
-        $schedules = Schedule::with('class.trainer')
-            ->whereHas('class', function ($query) {
-                $query->where('trainer_id', Auth::id());
-            })->get();
+        $schedules = Schedule::with([
+            'class.trainer',
+            'bookings.user'
+        ])->whereHas('class', function ($query) {
+            $query->where('trainer_id', Auth::id());
+        })->get();
+
         return DataTables::of($schedules)
             ->addIndexColumn()
+            ->addColumn('members', function ($schedule) {
+                if ($schedule->bookings->isEmpty()) {
+                    return 'Belum ada member yang booking';
+                }
+
+                return $schedule->bookings
+                    ->pluck('user.name')
+                    ->implode(', ');
+            })
             ->addColumn('class_id', function ($schedule) {
                 return $schedule->class ? $schedule['class']['class_name'] : '-';
             })
@@ -53,7 +65,7 @@ class ScheduleController extends Controller
 
                 return '<div class="d-flex align-items-center gap-2">' . $btnDetail . $btnEdit . $btnDelete . '</div>';
             })
-            ->rawColumns(['class_id', 'start_end_time', 'price', 'btnActions'])
+            ->rawColumns(['members', 'class_id', 'start_end_time', 'price', 'btnActions'])
             ->make(true);
     }
 

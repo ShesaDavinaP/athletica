@@ -67,7 +67,7 @@
                             <div class="service-item">
                                 <i class="fa-solid fa-star"></i>
                                 <h4>Exclusive Classes</h4>
-                                <p>Pilihan kelas mulai dari yoga, pilates, hingga dance cardio yang dirancang khusus untuk
+                                <p>Pilihan kelas mulai dari yoga, zumba, hingga weight training yang dirancang khusus untuk
                                     kebutuhan perempuan.</p>
                             </div>
                         </div>

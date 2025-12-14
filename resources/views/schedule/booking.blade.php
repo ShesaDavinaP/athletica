@@ -4,7 +4,7 @@
     <div class="container d-flex justify-content-center mt-5 pt-4 mb-5">
         <div class="ticket-card shadow-lg">
             <div class="ticket-header">
-                <h3 class="fw-bold m-0 text-light">{{ $booking->schedule->class->class_name }}</h3>
+                <h3 class="fw-bold m-0 text-light">{{ $booking->schedule->class->class_name ?? '-' }}</h3>
                 <p class="m-0">Booking ID: #{{ $booking->id }}</p>
             </div>
             <div class="ticket-body">
@@ -15,7 +15,7 @@
                     </div>
 
                     <div class="col-md-6 ps-4">
-                        <p><b>Date:</b><br>{{ \Carbon\Carbon::parse($booking->date)->format('d M Y') }}</p>
+                        <p><b>Date:</b><br>{{ \Carbon\Carbon::parse($booking->date)->format('d F Y') }}</p>
                         <p><b>Time:</b><br>{{ $booking->schedule->start_time }} - {{ $booking->schedule->end_time }}</p>
                         <p><b>Trainer:</b><br>{{ $booking->schedule->trainer->name ?? '-' }}</p>
                         <p><b>Price:</b><br>Rp {{ number_format($booking->schedule->price, 0, ',', '.') }}</p>

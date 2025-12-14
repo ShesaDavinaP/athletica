@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
+use Illuminate\Support\Str;
 
 use function Symfony\Component\Clock\now;
 
@@ -55,39 +56,98 @@ class BookingController extends Controller
         ]);
 
         $userId = Auth::id();
+        $schedule = Schedule::with('class')->findOrFail($request->schedule_id);
 
-        // Buat booking
-        $createData = Booking::create([
+        // CEK: user sudah booking schedule ini?
+        $alreadyBooked = Booking::where('user_id', $userId)
+            ->where('schedule_id', $schedule->id)
+            ->exists();
+
+        if ($alreadyBooked) {
+            return response()->json([
+                'message' => 'Kamu sudah pernah booking kelas ini.'
+            ], 400);
+        }
+
+        // CEK KAPASITAS
+        $currentBookings = Booking::where('schedule_id', $schedule->id)->count();
+        $capacity = $schedule->class->capacity;
+        $remainingCapacity = max($capacity - $currentBookings, 0);
+
+        if ($remainingCapacity <= 0) {
+            return response()->json([
+                'message' => 'Kapasitas kelas sudah penuh.'
+            ], 400);
+        }
+
+        // BUAT BOOKING
+        $booking = Booking::create([
             'user_id' => $userId,
-            'schedule_id' => $request->schedule_id,
-            'date' => Schedule::find($request->schedule_id)->date,
+            'schedule_id' => $schedule->id,
+            'date' => $schedule->date,
             'status' => 'booked',
         ]);
 
         return response()->json([
-            'message' => 'Berhasil membuat booking!',
-            'data' => $createData
+            'message' => 'Booking berhasil dibuat',
+            'data' => $booking
         ]);
     }
 
-    public function bookingOrderPage($bookingId)
+    public function orderFromSchedule($scheduleId)
     {
-        $booking = Booking::with([
-            'schedule.class',
-            'schedule.trainer'
-        ])->findOrFail($bookingId);
+        $schedule = Schedule::with(['class', 'trainer'])->findOrFail($scheduleId);
 
-        // hitung sisa kapasitas
-        $currentBookings = Booking::where('schedule_id', $booking->schedule_id)->count();
-        $capacity = $booking->schedule->class->capacity;
+        // hitung kapasitas
+        $currentBookings = Booking::where('schedule_id', $schedule->id)->count();
+        $capacity = $schedule->class->capacity;
         $remainingCapacity = max($capacity - $currentBookings, 0);
 
-        return view('schedule.order', compact('booking', 'remainingCapacity'));
+        if ($remainingCapacity <= 0) {
+            return redirect()->back()->with('error', 'Kelas sudah penuh.');
+        }
+
+        // TIDAK CREATE BOOKING DI SINI
+        return view('schedule.order', compact(
+            'schedule',
+            'remainingCapacity'
+        ));
     }
+
 
     public function createQrcode(Request $request)
     {
-        $kodeQr = 'BOOKING' . $request->booking_id;
+        $request->validate([
+            'booking_id' => 'required|exists:bookings,id'
+        ]);
+
+        $booking = Booking::with(['schedule.class'])->findOrFail($request->booking_id);
+        $schedule = $booking->schedule;
+
+        // Validasi kapasitas terbaru (meskipun booking sudah dibuat sebelumnya)
+        $currentBookings = Booking::where('schedule_id', $schedule->id)->count();
+        $capacity = $schedule->class->capacity;
+        $remainingCapacity = max($capacity - $currentBookings, 0);
+
+        // Jika booking dibuat baru saja dan sudah masuk hitungan, remainingCapacity diperhitungkan.
+        // Jika kapasitas terlanjur terlampaui => return error.
+        if ($remainingCapacity < 0) {
+            return response()->json([
+                'message' => 'Kapasitas tidak mencukupi.'
+            ], 400);
+        }
+
+        // Jika BookingPayment sudah ada untuk booking ini, return existing (idempotent)
+        $existing = BookingPayment::where('booking_id', $booking->id)->first();
+        if ($existing) {
+            return response()->json([
+                'message' => 'QR sudah dibuat sebelumnya.',
+                'data' => $existing
+            ]);
+        }
+
+        // generate qr content & simpan
+        $kodeQr = 'BOOKING' . $booking->id . '-' . Str::random(6);
 
         $qrImage = QrCode::format('svg')
             ->size(300)
@@ -101,14 +161,14 @@ class BookingController extends Controller
         Storage::disk('public')->put($path, $qrImage);
 
         $createData = BookingPayment::create([
-            'booking_id' => $request->booking_id,
+            'booking_id' => $booking->id,
             'qrcode' => $path,
             'status' => 'process',
             'booked_date' => now(),
         ]);
 
         return response()->json([
-            'message' => 'Berhasil membuat booking sementara!',
+            'message' => 'Berhasil membuat QR & booking sementara!',
             'data' => $createData
         ]);
     }
@@ -199,7 +259,7 @@ class BookingController extends Controller
         $bookings = Booking::where('status', 'booked')->whereHas('bookingPayment', function ($q) use ($month) {
             $q->whereMonth('booked_date', $month);
         })->get()->groupBy(function ($booking) {
-            return Carbon::parse($booking->bookingPayment->booked_date)->format('Y-m-d');
+            return Carbon::parse($booking->bookingPayment->booked_date)->format('d F Y');
         })->toArray();
         // dd($bookings);
         $labels = array_keys($bookings);
